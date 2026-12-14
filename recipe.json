@@ -1,0 +1,109 @@
+{
+  "id": "apick-seo-metadata-audit",
+  "bin": "seo-metadata-audit",
+  "title": "SEO 메타데이터 점검표",
+  "description": "URL 목록의 제목·설명·대표 이미지·언어를 모아 비어 있거나 너무 긴 항목을 표시합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_metadata",
+      "params": {
+        "url": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제목",
+      "path": [
+        "title",
+        "metadata.title"
+      ]
+    },
+    {
+      "name": "제목 길이",
+      "path": [
+        "title",
+        "metadata.title"
+      ],
+      "fmt": "len"
+    },
+    {
+      "name": "설명",
+      "path": [
+        "description",
+        "metadata.description"
+      ],
+      "fmt": "cut:60"
+    },
+    {
+      "name": "설명 길이",
+      "path": [
+        "description",
+        "metadata.description"
+      ],
+      "fmt": "len"
+    },
+    {
+      "name": "대표 이미지",
+      "path": [
+        "image",
+        "og_image",
+        "metadata.ogImage"
+      ],
+      "fmt": "cut:50"
+    },
+    {
+      "name": "언어",
+      "path": [
+        "language",
+        "lang",
+        "metadata.language"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "label": "제목 길이 초과",
+      "when": [
+        {
+          "col": "제목 길이",
+          "op": "gt",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "label": "설명 길이 초과",
+      "when": [
+        {
+          "col": "설명 길이",
+          "op": "gt",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "label": "설명 없음",
+      "when": [
+        {
+          "col": "설명 길이",
+          "op": "eq",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "점검 필요 페이지"
+    }
+  ]
+}
