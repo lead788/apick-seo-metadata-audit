@@ -55,6 +55,7 @@
       "path": [
         "image",
         "og_image",
+        "metadata.og.image",
         "metadata.ogImage"
       ],
       "fmt": "cut:50"
